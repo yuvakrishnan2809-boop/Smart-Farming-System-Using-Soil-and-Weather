@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Guide</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 450px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: green;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result-card {
+            margin-top: 20px;
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .error-message {
+            margin-top: 20px;
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌱 Agriculture Guide</h2>
+
+    <div class="input-group">
+        <input type="text" id="plantInput"
+               placeholder="Enter Plant Name (Example: Tomato)">
+        <button onclick="searchPlant()">Search</button>
+    </div>
+
+    <div id="resultBox" class="result-card">
+        <p><b>Uses:</b> <span id="outUses"></span></p>
+        <p><b>Suitable Soil:</b> <span id="outSoil"></span></p>
+        <p><b>Ideal pH:</b> <span id="outPh"></span></p>
+        <p><b>Water Requirement:</b> <span id="outWater"></span></p>
+    </div>
+
+    <div id="errorBox" class="error-message">
+        Plant information not found in database!
+    </div>
+
+<script>
+
+const plantDatabase = {
+
+    "Rice": {
+        uses: "Staple food crop",
+        soil: "Clay soil, Loamy soil",
+        ph: "5.5 - 6.5",
+        water: "High water requirement"
+    },
+
+    "Sugarcane": {
+        uses: "Sugar, Jaggery, Ethanol",
+        soil: "Well-drained loamy soil",
+        ph: "6.5 - 7.5",
+        water: "High water requirement"
+    },
+
+    "Tomato": {
+        uses: "Vegetable, Rich in Vitamin C",
+        soil: "Well-drained red soil",
+        ph: "6.0 - 6.8",
+        water: "Moderate water"
+    },
+
+    "Brinjal": {
+        uses: "Vegetable",
+        soil: "Loamy soil",
+        ph: "5.5 - 6.8",
+        water: "Moderate water"
+    },
+
+    "Okra": {
+        uses: "Vegetable, Rich in Fiber",
+        soil: "Sandy loam soil",
+        ph: "6.0 - 6.8",
+        water: "Moderate water"
+    },
+
+    "Chilli": {
+        uses: "Spice crop",
+        soil: "Red soil mixed with clay",
+        ph: "6.5 - 7.5",
+        water: "Low to Moderate water"
+    },
+
+    "Onion": {
+        uses: "Cooking and medicinal uses",
+        soil: "Red soil and sandy soil",
+        ph: "6.0 - 7.0",
+        water: "Moderate water"
+    },
+
+    "Garlic": {
+        uses: "Medicine and spice",
+        soil: "Loamy soil",
+        ph: "6.0 - 7.0",
+        water: "Moderate water"
+    },
+
+    "Ginger": {
+        uses: "Digestive aid and spice",
+        soil: "Light loamy soil",
+        ph: "6.0 - 6.5",
+        water: "High moisture"
+    },
+
+    "Turmeric": {
+        uses: "Medicine and spice",
+        soil: "Red and loamy soil",
+        ph: "4.5 - 7.5",
+        water: "Moderate water"
+    }
+
+};
+
+function searchPlant() {
+
+    let inputStr =
+        document.getElementById("plantInput").value.trim();
+
+    let resultBox =
+        document.getElementById("resultBox");
+
+    let errorBox =
+        document.getElementById("errorBox");
+
+    if (inputStr === "") {
+        resultBox.style.display = "none";
+        errorBox.style.display = "none";
+        return;
+    }
+
+    if (plantDatabase[inputStr]) {
+
+        let data = plantDatabase[inputStr];
+
+        document.getElementById("outUses").innerText =
+            data.uses;
+
+        document.getElementById("outSoil").innerText =
+            data.soil;
+
+        document.getElementById("outPh").innerText =
+            data.ph;
+
+        document.getElementById("outWater").innerText =
+            data.water;
+
+        resultBox.style.display = "block";
+        errorBox.style.display = "none";
+
+    } else {
+
+        resultBox.style.display = "none";
+        errorBox.style.display = "block";
+    }
+}
+
+</script>
+
+</div>
+</body>
+</html>
+// Add the following plants inside plantDatabase
+
+"Banana": {
+    uses: "Fruit, Leaf, Fiber",
+    soil: "Loamy soil, Red soil",
+    ph: "6.5 - 7.5",
+    water: "High water requirement"
+},
+
+"Mango": {
+    uses: "Fruit and Timber",
+    soil: "Deep red soil",
+    ph: "5.5 - 7.5",
+    water: "Low to Moderate water"
+},
+
+"Jackfruit": {
+    uses: "Fruit and Timber",
+    soil: "Well-drained soil",
+    ph: "6.0 - 7.5",
+    water: "Moderate water"
+},
+
+"Guava": {
+    uses: "Fruit rich in Vitamin C",
+    soil: "All soil types",
+    ph: "4.5 - 8.2",
+    water: "Low water requirement"
+},
+
+"Lemon": {
+    uses: "Juice and Vitamin C",
+    soil: "Loamy soil",
+    ph: "5.5 - 6.5",
+    water: "Moderate water"
+},
+
+"Coconut": {
+    uses: "Coconut, Oil, Coir",
+    soil: "Coastal sandy soil, Red soil",
+    ph: "5.2 - 8.0",
+    water: "High water requirement"
+},
+
+"Palmyra": {
+    uses: "Palm Juice, Palm Sugar, Timber",
+    soil: "Dry and Sandy soil",
+    ph: "6.0 - 8.0",
+    water: "Very low water requirement"
+},
+
+"Arecanut": {
+    uses: "Betel Nut Production",
+    soil: "Clay loam soil",
+    ph: "5.0 - 6.0",
+    water: "High water requirement"
+},
+
+"Drumstick": {
+    uses: "Vegetable and Leafy Nutrition",
+    soil: "Sandy red soil",
+    ph: "6.3 - 7.0",
+    water: "Very low water requirement"
+},
+
+"Neem": {
+    uses: "Medicine, Pesticide, Timber",
+    soil: "All soil types",
+    ph: "6.2 - 7.0",
+    water: "Low water requirement"
+},
+
+"Pongamia": {
+    uses: "Biofuel, Fertilizer, Timber",
+    soil: "Dry soil",
+    ph: "6.0 - 7.5",
+    water: "Low water requirement"
+},
+
+"Teak": {
+    uses: "Premium Furniture Timber",
+    soil: "Deep loamy soil",
+    ph: "6.5 - 7.5",
+    water: "Moderate water"
+},
+
+"Bamboo": {
+    uses: "Construction and Paper Industry",
+    soil: "Various soil types",
+    ph: "5.0 - 6.5",
+    water: "Moderate to High water"
+},
+
+"Casuarina": {
+    uses: "Firewood and Construction Poles",
+    soil: "Coastal sandy soil",
+    ph: "5.5 - 7.5",
+    water: "Low water requirement"
+},
+
+"Eucalyptus": {
+    uses: "Oil and Paper Industry",
+    soil: "Dry wasteland",
+    ph: "5.5 - 6.5",
+    water: "Low water requirement"
+},
+
+"Groundnut": {
+    uses: "Oil and Protein Source",
+    soil: "Sandy red soil",
+    ph: "6.0 - 6.5",
+    water: "Moderate water"
+},
+
+"Sesame": {
+    uses: "Edible Oil Production",
+    soil: "Light sandy soil",
+    ph: "5.5 - 8.0",
+    water: "Very low water requirement"
+},
+
+"Castor": {
+    uses: "Industrial and Medicinal Oil",
+    soil: "Red soil",
+    ph: "5.0 - 6.5",
+    water: "Low water requirement"
+},
+
+"Sunflower": {
+    uses: "Cooking Oil Production",
+    soil: "Clay loam soil",
+    ph: "6.5 - 8.0",
+    water: "Moderate water"
+},
+
+"Cotton": {
+    uses: "Textile and Fiber Production",
+    soil: "Black cotton soil",
+    ph: "7.0 - 8.0",
+    water: "Moderate water"
+}
+// Add the following plants after Cotton inside plantDatabase
+
+"Jasmine": {
+    uses: "Flowers and Perfume Production",
+    soil: "Red soil and Loamy soil",
+    ph: "6.5 - 7.5",
+    water: "Moderate water"
+},
+
+"Rose": {
+    uses: "Flowers, Rose Water, Decoration",
+    soil: "Well-drained soil",
+    ph: "6.0 - 6.5",
+    water: "Moderate water"
+},
+
+"Marigold": {
+    uses: "Flower Decoration and Garland Making",
+    soil: "Sandy clay soil",
+    ph: "7.0 - 7.5",
+    water: "Moderate water"
+},
+
+"Tulsi": {
+    uses: "Medicinal Herb for Cough and Cold",
+    soil: "Loamy soil",
+    ph: "6.0 - 7.5",
+    water: "Moderate water"
+},
+
+"Indian Borage": {
+    uses: "Herbal Remedy for Cough and Cold",
+    soil: "Sandy soil",
+    ph: "6.0 - 7.0",
+    water: "Low water requirement"
+},
+
+"Thoothuvalai": {
+    uses: "Medicinal Plant for Asthma and Respiratory Problems",
+    soil: "Dry soil",
+    ph: "6.5 - 7.5",
+    water: "Low water requirement"
+},
+
+"Phyllanthus": {
+    uses: "Traditional Medicine for Liver Health",
+    soil: "Moist soil",
+    ph: "5.5 - 7.0",
+    water: "Moderate water"
+},
+
+"Vallarai": {
+    uses: "Memory Enhancement Herb",
+    soil: "Wet clay soil",
+    ph: "6.0 - 7.0",
+    water: "High water requirement"
+},
+
+"Aloe Vera": {
+    uses: "Skin Care and Medicinal Uses",
+    soil: "Dry sandy soil",
+    ph: "7.0 - 8.5",
+    water: "Very low water requirement"
+},
+
+"Mint": {
+    uses: "Cooking and Digestive Aid",
+    soil: "Moist fertile soil",
+    ph: "6.0 - 7.0",
+    water: "High water requirement"
+},
+
+"Coriander": {
+    uses: "Cooking and Spice Production",
+    soil: "Loamy soil",
+    ph: "6.0 - 7.0",
+    water: "Moderate water"
+},
+
+"Curry Leaves": {
+    uses: "Flavoring Agent and Iron Source",
+    soil: "Red soil",
+    ph: "6.0 - 7.0",
+    water: "Low to Moderate water"
+},
+
+"Ridge Gourd": {
+    uses: "Vegetable and Fiber Source",
+    soil: "Loamy soil",
+    ph: "6.5 - 7.5",
+    water: "Moderate water"
+},
+
+"Snake Gourd": {
+    uses: "Vegetable Crop",
+    soil: "Sandy loam soil",
+    ph: "6.5 - 7.0",
+    water: "Moderate water"
+},
+
+"Bitter Gourd": {
+    uses: "Vegetable and Health Benefits",
+    soil: "Well-drained soil",
+    ph: "6.0 - 6.7",
+    water: "Moderate water"
+},
+
+"Bottle Gourd": {
+    uses: "Vegetable with High Water Content",
+    soil: "Sandy soil",
+    ph: "6.5 - 7.5",
+    water: "Moderate water"
+},
+
+"Pumpkin": {
+    uses: "Vegetable and Vitamin A Source",
+    soil: "Loamy soil",
+    ph: "6.0 - 6.5",
+    water: "Moderate water"
+},
+
+"Watermelon": {
+    uses: "Fruit with High Water Content",
+    soil: "Sandy soil",
+    ph: "6.0 - 7.0",
+    water: "Moderate water"
+},
+
+"Muskmelon": {
+    uses: "Cooling Fruit",
+    soil: "Sandy red soil",
+    ph: "6.0 - 6.8",
+    water: "Moderate water"
+},
+
+"Grapes": {
+    uses: "Fresh Fruit, Raisins and Juice",
+    soil: "Gravelly soil",
+    ph: "6.5 - 7.5",
+    water: "Low to Moderate water"
+}
+function searchPlant() {
+
+    // Get the plant name entered by the user (Trim spaces)
+    let inputStr = document.getElementById("plantInput").value.trim();
+
+    let resultBox = document.getElementById("resultBox");
+    let errorBox = document.getElementById("errorBox");
+
+    // Check if the input field is empty
+    if (inputStr === "") {
+        resultBox.style.display = "none";
+        errorBox.style.display = "none";
+        return;
+    }
+
+    // Check whether the plant exists in the database
+    if (plantDatabase[inputStr]) {
+
+        let data = plantDatabase[inputStr];
+
+        // Display the plant information in the UI
+        document.getElementById("outUses").innerText = data.uses;
+        document.getElementById("outSoil").innerText = data.soil;
+        document.getElementById("outPh").innerText = data.ph;
+        document.getElementById("outWater").innerText = data.water;
+
+        // Show the result and hide the error message
+        resultBox.style.display = "block";
+        errorBox.style.display = "none";
+
+    } else {
+
+        // Show the error message and hide the result
+        resultBox.style.display = "none";
+        errorBox.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
